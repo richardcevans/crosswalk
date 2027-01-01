@@ -72,8 +72,9 @@ $('undo').onclick=()=>{undo();focus_()};
 $('prev').onclick=()=>{step(-1);focus_()};$('next').onclick=()=>{step(1);focus_()};
 $('show').checked=!!load('cw:show');$('show').onchange=()=>{save('cw:show',$('show').checked);paint()};
 $('clear').onclick=()=>{if(confirm('Clear this puzzle?')){remember(Object.keys(entries));entries={};celebrated=false;changed()}};
-const today=()=>{const t=key(new Date());$('date').max=t;return t};
-$('date').onchange=e=>{const t=today(),v=e.target.value;open_(v&&v<=t?v:t)};
+// The picker allows playing one day ahead.
+const today=()=>{const d=new Date(),t=key(d);d.setDate(d.getDate()+1);$('date').max=key(d);return t};
+$('date').onchange=e=>{const t=today(),v=e.target.value;open_(v&&v<=$('date').max?v:t)};
 let shownDay=today();open_(shownDay);
 // An installed app can stay open overnight, so roll over on return.
 document.addEventListener('visibilitychange',()=>{const t=today();if(!document.hidden&&t!==shownDay){shownDay=t;open_(t)}});
