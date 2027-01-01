@@ -1,4 +1,5 @@
 // Word bank. Add "ANSWER|Clue" lines (letters A-Z only) to grow it.
+// Lines below "---" join the puzzles from 2027-01-02, so the January 1 grid stays put.
 const THEMES = [
 {name:"New Year", words:`
 MIDNIGHT|When the old year clocks out
@@ -30,7 +31,63 @@ TWELVE|Number of strokes at midnight
 DIET|Common January undertaking
 GYM|Crowded spot in early January
 HOPE|What a new start brings
-YEAR|365 days, usually`},
+YEAR|365 days, usually
+---
+AULDLANGSYNE|Song of old friendship sung at midnight
+HOGMANAY|Scotland's New Year's Eve
+BURNS|Poet linked to Auld Lang Syne
+SCOTLAND|Home of Hogmanay
+SPAIN|Where grapes mark each chime
+TIMESSQUARE|Manhattan crowd magnet on December 31
+PASADENA|Home of the Rose Parade
+SYDNEY|Harbour city with famous fireworks
+ROSES|Parade blooms
+FLOAT|Decorated parade vehicle
+FOOTBALL|Bowl game sport
+REFLECT|Look back thoughtfully
+RENEW|Make like new again
+BEGIN|Get going
+TOMORROW|The day after today
+FUTURE|What lies ahead
+CLOCK|Everyone watches it near midnight
+CHIME|Sound of the hour
+HORN|Party blower
+STREAMER|Curly paper decoration
+BALLOON|It floats or pops at a party
+TIARA|Sparkly party headwear
+TUXEDO|Black-tie outfit
+SEQUINS|Shiny dots on a party dress
+GLITTER|Sparkle that never leaves the carpet
+FLUTE|Tall, narrow bubbly glass
+BUBBLY|Sparkling wine, casually
+CORK|It pops
+PROSECCO|Italian sparkler
+CAVA|Spanish sparkling wine
+PUNCH|Party bowl drink
+BUFFET|Help-yourself spread
+DANCE|Boogie
+KARAOKE|Sing along to a screen
+FRIENDS|Good company
+HOST|Party thrower
+GUEST|Invited one
+CROWD|Big gathering
+HUG|Squeeze of affection
+WISH|Birthday candle or midnight hope
+LUCK|Fortune, good or bad
+HOLIDAY|Day off to celebrate
+WINTER|Season of January in Texas
+CABBAGE|Leafy dish said to bring money
+LENTILS|Coin-shaped good luck food
+CORNBREAD|Golden side with black-eyed peas
+HAM|Holiday roast from a pig
+PLANNER|Book for scheduling the months
+JOURNAL|Daily writing book
+HABIT|Routine you hope will stick
+BUDGET|Money plan
+EXERCISE|Popular January pledge
+BRUNCH|Late first meal of the day
+PAJAMAS|Comfy outfit for a quiet January 1
+SNOOZE|Button hit after a late night`},
 {name:"Food", words:`
 AVOCADO|Guacamole base
 TORTILLA|Taco wrapper
@@ -61,7 +118,17 @@ PICKLE|Briny cucumber
 SYRUP|Maple pour
 NAAN|Tandoor flatbread
 KALE|Curly leafy green
-SOUP|Ladled course`},
+SOUP|Ladled course
+QUESO|Cheesy Tex-Mex dip
+FAJITA|Sizzling skillet strips
+CHORIZO|Spicy sausage
+OREGANO|Pizza herb
+VANILLA|Flavor from an orchid pod
+PAPAYA|Tropical fruit with black seeds
+HUMMUS|Chickpea spread
+RISOTTO|Creamy Italian rice
+CHURRO|Fried cinnamon stick treat
+GARLIC|Vampire repellent`},
 {name:"On Two Wheels", words:`
 PEDAL|Push it to go
 SADDLE|Bike seat
@@ -92,7 +159,17 @@ ROUTE|Planned way to go
 SADDLEBAG|Small pouch under the seat
 COAST|Roll without pedaling
 GEAR|Low one helps on hills
-BELL|Polite warning on a path`},
+BELL|Polite warning on a path
+AXLE|Shaft a wheel turns on
+ROTOR|Disc brake part
+FENDER|Splash guard
+CASSETTE|Rear cluster of cogs
+BIDON|Water bottle, to a pro
+CLEAT|It clips into a pedal
+STEM|It connects handlebar to steerer
+TUBE|Patch it after a flat
+BONK|Run completely out of energy
+CENTURY|100-mile ride`},
 {name:"Tech and Linux", words:`
 KERNEL|Core of an operating system
 DAEMON|Background process
@@ -123,7 +200,17 @@ VIM|Editor some struggle to quit
 PING|Are you there?
 SWAP|Disk space used as extra memory
 HASH|One-way digest
-TOKEN|Proof of login`},
+TOKEN|Proof of login
+CHOWN|Command that changes file ownership
+ZFS|Filesystem born at Sun
+CURSOR|Blinking marker
+BACKUP|Copy you wish you had made
+SUBNET|Slice of a network
+THREAD|Lightweight unit of execution
+SYSLOG|Classic Unix message logger
+UPTIME|Bragging number for a server
+REBOOT|Turn it off and on again
+ALIAS|Command nickname`},
 {name:"Outer Space", words:`
 COMET|Icy visitor with a tail
 NEBULA|Cloud where stars can form
@@ -154,7 +241,15 @@ VENUS|Hottest planet
 MARS|The red one
 PROBE|Uncrewed explorer
 DWARF|Small kind of star or planet
-MOON|Tide maker`},
+MOON|Tide maker
+URANUS|Planet that spins on its side
+EARTH|Third from the sun
+PHOBOS|Moon of Mars
+AURORA|Polar light show
+HUBBLE|Famous space telescope
+MODULE|Section of a spacecraft
+CORONA|Sun's outer atmosphere
+ZENITH|Point directly overhead`},
 {name:"Great Outdoors", words:`
 CANYON|Deep gorge
 MEADOW|Grassy field
@@ -185,5 +280,13 @@ OASIS|Desert refuge
 MARSH|Wetland
 CLIFF|Steep drop
 OWL|Night hooter
-ACORN|Oak's start`}
+ACORN|Oak's start
+PECAN|Texas state tree
+AGAVE|Spiky desert plant
+BOBCAT|Short-tailed wild feline
+CREEK|Small stream
+BUTTE|Steep lone hill
+FALCON|Swift bird of prey
+SPRING|Where water bubbles from the ground
+TOAD|Warty hopper`}
 ];

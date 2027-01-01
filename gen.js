@@ -34,7 +34,7 @@ function attempt(bank,rnd){
  return{placed,score:placed.length*10+crosses*4}}
 function generate(dateKey){
  const [y,m,d]=dateKey.split('-').map(Number), theme=themeFor(new Date(y,m-1,d));
- const bank=theme.words.trim().split('\n').map(l=>{const i=l.indexOf('|');return{a:l.slice(0,i),clue:l.slice(i+1)}});
+ const bank=theme.words.trim().split(dateKey<'2027-01-02'?'\n---':'\n---\n').slice(0,dateKey<'2027-01-02'?1:2).join('\n').split('\n').map(l=>{const i=l.indexOf('|');return{a:l.slice(0,i),clue:l.slice(i+1)}});
  const rnd=seeded(dateKey);let best=null;
  for(let i=0;i<60;i++){const t=attempt(bank,rnd);if(!best||t.score>best.score)best=t}
  const ps=best.placed, minR=Math.min(...ps.map(p=>p.r)),minC=Math.min(...ps.map(p=>p.c));
