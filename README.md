@@ -9,4 +9,4 @@ A free daily crossword PWA. The browser builds each day's puzzle from the date, 
 Repo Settings > Pages > Deploy from a branch > `main` / `(root)`.
 
 ## Releasing
-When changing CSS or JS, bump `?v=` in `index.html` and `sw.js` so phones never mix old and new files.
+When changing any file, bump `V` in `sw.js`. For CSS or JS, also bump its `?v=` in `index.html` and `sw.js`.
