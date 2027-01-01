@@ -371,7 +371,7 @@ ECLIPSE|One body shadows another
 ASTEROID|Rocky belt resident
 QUASAR|Brilliant distant galactic core
 PULSAR|Spinning star that blinks
-ROCKET|Launch vehicle
+LANDER|Craft that touches down on another world
 APOLLO|Moon program
 TITAN|Saturn's largest moon
 EUROPA|Icy moon of Jupiter

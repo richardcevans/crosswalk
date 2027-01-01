@@ -84,8 +84,8 @@ $('hint').onclick=()=>{hint();focus_()};
 $('prev').onclick=()=>{step(-1);focus_()};$('next').onclick=()=>{step(1);focus_()};
 $('show').checked=!!load('cw:show');$('show').onchange=()=>{save('cw:show',$('show').checked);paint()};
 $('clear').onclick=()=>{if(confirm('Clear this puzzle?')){remember(Object.keys(entries));entries={};celebrated=false;changed()}};
-// The picker allows playing one day ahead.
-const today=()=>{const d=new Date(),t=key(d);d.setDate(d.getDate()+1);$('date').max=key(d);return t};
+// The picker allows playing ten days ahead.
+const today=()=>{const d=new Date(),t=key(d);d.setDate(d.getDate()+10);$('date').max=key(d);return t};
 $('date').onchange=e=>{const t=today(),v=e.target.value;open_(v&&v<=$('date').max?v:t)};
 let shownDay=today();
 // A shared link carries ?date=; anything missing or out of range opens today.

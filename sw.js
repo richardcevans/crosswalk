@@ -1,7 +1,7 @@
 // Network first so updates show up; the cache is the offline fallback.
 // Bump V with every release: each version gets its own complete set of files.
-const V=15, C='crosswalk-v'+V;
-const FILES=['./','style.css?v=7','words.js?v=7','gen.js?v=5','app.js?v=9','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const V=16, C='crosswalk-v'+V;
+const FILES=['./','style.css?v=7','words.js?v=8','gen.js?v=6','app.js?v=10','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 // Drop older caches so stale files can never be served again.
 self.addEventListener('activate',e=>e.waitUntil(caches.keys()

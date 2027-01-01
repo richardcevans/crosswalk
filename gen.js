@@ -2,7 +2,7 @@
 function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
  return()=>{h+=0x6D2B79F5;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
 function themeFor(d){ if((d.getMonth()===0&&d.getDate()<=7)||(d.getMonth()===11&&d.getDate()>=30)) return THEMES[0];
- const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return THEMES[day%THEMES.length]}
+ const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return THEMES[1+day%(THEMES.length-1)]}
 const SIZE=13, TARGET=18;
 function attempt(bank,rnd){
  const g=Array.from({length:SIZE},()=>Array(SIZE).fill(null)), placed=[]; let crosses=0;
