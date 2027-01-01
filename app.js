@@ -3,11 +3,11 @@ const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ID=(r,c)=>r+','+c;
-let P,dateKey,cells,entries,cur,word,celebrated;
+let P,dateKey,cells,entries,cur,word,celebrated,history_=[];
 const cellsOf=w=>[...w.a].map((_,i)=>ID(w.r+w.dir*i,w.c+(1-w.dir)*i));
 
 function open_(k){
- dateKey=k;P=generate(k);entries=load('cw:'+k)||{};cells={};$('date').value=k;
+ history_=[];dateKey=k;P=generate(k);entries=load('cw:'+k)||{};cells={};$('date').value=k;
  $('sub').textContent=`${P.theme} edition · ${new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}`;
  P.words.forEach(w=>cellsOf(w).forEach((id,i)=>{cells[id]=cells[id]||{ans:w.a[i]};if(!i)cells[id].num=w.num}));
  const g=$('grid');g.innerHTML='';g.style.gridTemplateColumns=`repeat(${P.cols},minmax(0,40px))`;
@@ -18,8 +18,13 @@ function open_(k){
  $('a').innerHTML='';$('d').innerHTML='';
  P.words.forEach(w=>{const li=document.createElement('li');li.textContent=`${w.num}. ${w.clue} (${w.a.length})`;
   li.onclick=()=>{pick(w);focus_()};w.li=li;$(w.dir?'d':'a').appendChild(li)});
- celebrated=solved();pick(P.words[0]);
+ celebrated=solved();$('undo').disabled=true;pick(P.words[0]);
 }
+// Each step remembers what one action overwrote, so Clear can be undone too.
+function remember(ids){history_.push({word,cur,was:ids.map(i=>[i,entries[i]])})}
+function undo(){const h=history_.pop();if(!h)return;
+ h.was.forEach(([i,ch])=>{if(ch)entries[i]=ch;else delete entries[i]});
+ word=h.word;cur=h.cur;celebrated=solved();changed()}
 function pick(w,id){word=w;cur=id||cellsOf(w).find(i=>!entries[i])||cellsOf(w)[0];paint()}
 function tap(id){
  const here=P.words.filter(w=>cellsOf(w).includes(id));
@@ -38,12 +43,12 @@ function paint(){
  $('text').textContent=`${word.num} ${word.dir?'Down':'Across'}: ${word.clue} (${word.a.length})`;
  $('done').textContent=solved()?'🥂 Solved! Cheers to you!':(Object.keys(cells).every(i=>entries[i])?'Grid is full, but something is off.':'');
 }
-function changed(){save('cw:'+dateKey,entries);paint();
+function changed(){save('cw:'+dateKey,entries);$('undo').disabled=!history_.length;paint();
  if(solved()&&!celebrated){celebrated=true;$('kb').blur();
   for(let i=0;i<60;i++){const s=document.createElement('span');s.className='burst';s.textContent=['🎉','✨','🎊','🥳'][i%4];
    s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}}
-function type(ch){entries[cur]=ch;const l=cellsOf(word),i=l.indexOf(cur);if(i<l.length-1)cur=l[i+1];changed()}
-function erase(){const l=cellsOf(word),i=l.indexOf(cur);if(!entries[cur]&&i>0)cur=l[i-1];delete entries[cur];changed()}
+function type(ch){if(entries[cur]!==ch)remember([cur]);entries[cur]=ch;const l=cellsOf(word),i=l.indexOf(cur);if(i<l.length-1)cur=l[i+1];changed()}
+function erase(){const l=cellsOf(word),i=l.indexOf(cur);if(!entries[cur]&&i>0)cur=l[i-1];if(entries[cur])remember([cur]);delete entries[cur];changed()}
 function step(n){const l=[...P.words].sort((a,b)=>a.dir-b.dir||a.num-b.num);pick(l[(l.indexOf(word)+n+l.length)%l.length])}
 
 // Phone keyboards only report reliable text through "input", so keep one space as a sentinel for backspace.
@@ -51,6 +56,7 @@ $('kb').addEventListener('input',()=>{const v=$('kb').value;
  if(!v.length)erase();else for(const ch of v.slice(1).toUpperCase())if(/[A-Z]/.test(ch))type(ch);
  $('kb').value=' '});
 document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
  if(e.ctrlKey||e.metaKey||e.altKey||e.target.id==='date')return;
  const typingInBox=e.target.id==='kb';
  if(e.key.startsWith('Arrow')){e.preventDefault();
@@ -60,9 +66,10 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Tab'||e.key==='Enter'){if(e.target.tagName==='BUTTON')return;e.preventDefault();step(e.shiftKey?-1:1)}
  else if(!typingInBox){if(e.key==='Backspace'){e.preventDefault();erase()}else if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase())}
 });
+$('undo').onclick=()=>{undo();focus_()};
 $('prev').onclick=()=>{step(-1);focus_()};$('next').onclick=()=>{step(1);focus_()};
 $('show').checked=!!load('cw:show');$('show').onchange=()=>{save('cw:show',$('show').checked);paint()};
-$('clear').onclick=()=>{if(confirm('Clear this puzzle?')){entries={};celebrated=false;changed()}};
+$('clear').onclick=()=>{if(confirm('Clear this puzzle?')){remember(Object.keys(entries));entries={};celebrated=false;changed()}};
 const today=()=>{const t=key(new Date());$('date').max=t;return t};
 $('date').onchange=e=>{const t=today(),v=e.target.value;open_(v&&v<=t?v:t)};
 let shownDay=today();open_(shownDay);

@@ -70,6 +70,7 @@ rooms/K7QMXP/cells/<r,c>     { ch: "A", by: "<uid>" }
 - Typing writes one cell. Erasing removes it. An `onValue` listener on `cells` repaints everyone.
 - Color each letter by its `by` player and show a name/color legend. "Show mistakes" stays a per-player setting,
   marked with a strikethrough so the player color stays visible.
+- Undo reverts only your own actions, and skips a cell someone else has changed since.
 - "Clear" in a room warns that it clears the grid for everyone.
 - Solo progress stays in localStorage, separate from rooms.
 
