@@ -4,7 +4,7 @@ main{max-width:520px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 1
 h1{margin:0;text-align:center;color:#ffd76a}header p{text-align:center;margin:4px 0 10px}
 #bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:10px}
 button,#date{font:inherit;color:inherit;background:#27285c;border:1px solid #6a6bb0;border-radius:8px;padding:5px 10px;color-scheme:dark}
-#days{display:flex;gap:4px}#days button{font-size:22px;line-height:1;min-width:44px}
+#undo{min-width:44px}#days{display:flex;gap:4px;width:100%;justify-content:center}#days button{font-size:22px;line-height:1;min-width:44px}
 #grid{display:grid;gap:2px;justify-content:center}
 .cell{position:relative;aspect-ratio:1;background:#fffaf0;color:#15163a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:min(5vw,22px);cursor:pointer;user-select:none}
 .cell small{position:absolute;top:0;left:2px;font-size:min(2.2vw,10px)}
