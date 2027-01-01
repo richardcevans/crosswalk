@@ -82,3 +82,10 @@ rooms/K7QMXP/cells/<r,c>     { ch: "A", by: "<uid>" }
 
 ## Test
 Two devices, one on cellular: join, type at the same time, lock a phone and return, try a bad code.
+
+## Rename to Crosstalk (do this when sharing ships)
+- Change the name in `index.html`, `manifest.webmanifest`, `README.md` and the share title in `app.js`.
+  Bump versions as described in the README.
+- Decide whether to rename the GitHub repo too. That changes the URL to `/crosstalk/`: old shared links break
+  and installed apps need reinstalling. Saved progress should survive, since the site origin stays the same.
+- If you rename the repo, do it before inviting people.
