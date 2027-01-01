@@ -42,7 +42,9 @@ function paint(){
  $('hint').disabled=cellsOf(word).every(i=>entries[i]===cells[i].ans);
  P.words.forEach(w=>w.li.classList.toggle('on',w===word));
  $('text').textContent=`${word.num} ${word.dir?'Down':'Across'}: ${word.clue} (${word.a.length})`;
- $('done').textContent=solved()?'🥂 Solved! Cheers to you!':(Object.keys(cells).every(i=>entries[i])?'Grid is full, but something is off.':'');
+ const n=hintsUsed(),used=`${n} hint${n===1?'':'s'} used`;
+ $('hints').textContent=used;
+ $('done').textContent=solved()?(n?`🥂 Solved with ${n} hint${n===1?'':'s'}!`:'🥂 Clean solve, no hints. Cheers!'):(Object.keys(cells).every(i=>entries[i])?'Grid is full, but something is off.':'');
 }
 function changed(){save('cw:'+dateKey,entries);$('undo').disabled=!history_.length;paint();
  if(solved()&&!celebrated){celebrated=true;
@@ -54,7 +56,10 @@ function type(ch){if(entries[cur]!==ch)remember([cur]);entries[cur]=ch;const l=c
 function erase(){const l=cellsOf(word),i=l.indexOf(cur);if(!entries[cur]&&i>0)cur=l[i-1];if(entries[cur])remember([cur]);delete entries[cur];changed()}
 // Reveals one letter: the selected tile if it needs help, else the first one in the word that does.
 function hint(){const id=[cur,...cellsOf(word)].find(i=>entries[i]!==cells[i].ans);
- if(!id)return;cur=id;type(cells[id].ans)}
+ if(!id)return;cur=id;
+ // Counted per puzzle. Undo and Clear don't refund hints.
+ save('cw:hints:'+dateKey,hintsUsed()+1);type(cells[id].ans)}
+const hintsUsed=()=>load('cw:hints:'+dateKey)||0;
 function step(n){const l=[...P.words].sort((a,b)=>a.dir-b.dir||a.num-b.num);pick(l[(l.indexOf(word)+n+l.length)%l.length])}
 
 // Our own keys on touch screens: phone keyboards buffer text and can replay it into the grid.
