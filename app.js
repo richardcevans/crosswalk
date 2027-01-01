@@ -7,7 +7,7 @@ let P,dateKey,cells,entries,cur,word,celebrated,history_=[];
 const cellsOf=w=>[...w.a].map((_,i)=>ID(w.r+w.dir*i,w.c+(1-w.dir)*i));
 
 function open_(k){
- history_=[];dateKey=k;P=generate(k);entries=load('cw:'+k)||{};cells={};$('date').value=k;
+ history_=[];dateKey=k;$('dayback').disabled=k<=$('date').min;$('dayfwd').disabled=k>=$('date').max;P=generate(k);entries=load('cw:'+k)||{};cells={};$('date').value=k;
  $('sub').textContent=`${P.theme} edition · ${new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}`;
  P.words.forEach(w=>cellsOf(w).forEach((id,i)=>{cells[id]=cells[id]||{ans:w.a[i]};if(!i)cells[id].num=w.num}));
  const g=$('grid');g.innerHTML='';g.style.gridTemplateColumns=`repeat(${P.cols},minmax(0,40px))`;
@@ -91,6 +91,8 @@ let shownDay=today();
 // A shared link carries ?date=; anything missing or out of range opens today.
 const asked=new URLSearchParams(location.search).get('date');
 open_(/^\d{4}-\d\d-\d\d$/.test(asked)&&asked>=$('date').min&&asked<=$('date').max?asked:shownDay);
+const shift=n=>{const d=new Date(dateKey+'T12:00');d.setDate(d.getDate()+n);today();open_(key(d))};
+$('dayback').onclick=()=>shift(-1);$('dayfwd').onclick=()=>shift(1);
 $('share').onclick=async()=>{const url=`${location.origin}${location.pathname}?date=${dateKey}`;
  try{if(navigator.share)await navigator.share({title:'Crosswalk',text:'Try this crossword!',url});
   else{await navigator.clipboard.writeText(url);$('done').textContent='Link copied!'}}

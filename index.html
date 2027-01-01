@@ -8,13 +8,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main>
 <header><h1>🎆 Crosswalk</h1><p id="sub"></p></header>
 <div id="bar">
- <label>Date <input type="date" id="date" min="2026-12-30"></label>
+ <span id="days"><button id="dayback" aria-label="Previous day">‹</button><input type="date" id="date" min="2026-12-30" aria-label="Puzzle date"><button id="dayfwd" aria-label="Next day">›</button></span>
  <label><input type="checkbox" id="show"> Show mistakes</label>
  <button id="undo" disabled>↶ Undo</button>
  <button id="clear">Clear</button>
@@ -32,6 +32,6 @@
 </main>
 <script src="words.js?v=7"></script>
 <script src="gen.js?v=5"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
