@@ -47,7 +47,9 @@ function changed(){save('cw:'+dateKey,entries);$('undo').disabled=!history_.leng
  if(solved()&&!celebrated){celebrated=true;
   for(let i=0;i<60;i++){const s=document.createElement('span');s.className='burst';s.textContent=['🎉','✨','🎊','🥳'][i%4];
    s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}}
-function type(ch){if(entries[cur]!==ch)remember([cur]);entries[cur]=ch;const l=cellsOf(word),i=l.indexOf(cur);if(i<l.length-1)cur=l[i+1];changed()}
+function type(ch){if(entries[cur]!==ch)remember([cur]);entries[cur]=ch;const l=cellsOf(word),i=l.indexOf(cur);// Jump to the next open tile, wrapping within the word. A full word just moves one along.
+ const open=[...l.slice(i+1),...l.slice(0,i)].find(id=>!entries[id]);
+ cur=open||l[Math.min(i+1,l.length-1)];changed()}
 function erase(){const l=cellsOf(word),i=l.indexOf(cur);if(!entries[cur]&&i>0)cur=l[i-1];if(entries[cur])remember([cur]);delete entries[cur];changed()}
 function step(n){const l=[...P.words].sort((a,b)=>a.dir-b.dir||a.num-b.num);pick(l[(l.indexOf(word)+n+l.length)%l.length])}
 
