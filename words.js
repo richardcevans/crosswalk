@@ -28,9 +28,9 @@ FRESH|Like a clean start
 BELLS|They ring out the old
 MIDWINTER|Depth of the cold season
 TWELVE|Number of strokes at midnight
-DIET|Common January undertaking
+DIET|Eating plan many start in January
 GYM|Crowded spot in early January
-HOPE|What a new start brings
+HOPE|The one thing left in Pandora's box
 YEAR|365 days, usually
 ---
 AULDLANGSYNE|Song of old friendship sung at midnight
