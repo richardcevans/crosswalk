@@ -1,0 +1,72 @@
+const $=id=>document.getElementById(id);
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const ID=(r,c)=>r+','+c;
+let P,dateKey,cells,entries,cur,word,celebrated;
+const cellsOf=w=>[...w.a].map((_,i)=>ID(w.r+w.dir*i,w.c+(1-w.dir)*i));
+
+function open_(k){
+ dateKey=k;P=generate(k);entries=load('cw:'+k)||{};cells={};$('date').value=k;
+ $('sub').textContent=`${P.theme} edition · ${new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}`;
+ P.words.forEach(w=>cellsOf(w).forEach((id,i)=>{cells[id]=cells[id]||{ans:w.a[i]};if(!i)cells[id].num=w.num}));
+ const g=$('grid');g.innerHTML='';g.style.gridTemplateColumns=`repeat(${P.cols},minmax(0,40px))`;
+ for(let r=0;r<P.rows;r++)for(let c=0;c<P.cols;c++){
+  const e=document.createElement('div'),x=cells[ID(r,c)];
+  if(x){e.className='cell';x.el=e;e.innerHTML=(x.num?`<small>${x.num}</small>`:'')+'<b></b>';e.onclick=()=>tap(ID(r,c))}
+  g.appendChild(e)}
+ $('a').innerHTML='';$('d').innerHTML='';
+ P.words.forEach(w=>{const li=document.createElement('li');li.textContent=`${w.num}. ${w.clue} (${w.a.length})`;
+  li.onclick=()=>{pick(w);focus_()};w.li=li;$(w.dir?'d':'a').appendChild(li)});
+ celebrated=solved();pick(P.words[0]);
+}
+function pick(w,id){word=w;cur=id||cellsOf(w).find(i=>!entries[i])||cellsOf(w)[0];paint()}
+function tap(id){
+ const here=P.words.filter(w=>cellsOf(w).includes(id));
+ let w=here.includes(word)?word:here[0];
+ if(id===cur&&here.length>1)w=here.find(x=>x!==word);
+ pick(w,id);focus_()}
+function focus_(){const k=$('kb');k.value=' ';k.focus({preventScroll:true});cells[cur].el.scrollIntoView({block:'nearest'})}
+const solved=()=>Object.entries(cells).every(([i,c])=>entries[i]===c.ans);
+function paint(){
+ const inWord=new Set(cellsOf(word)),show=$('show').checked;
+ for(const[id,c]of Object.entries(cells)){
+  c.el.querySelector('b').textContent=entries[id]||'';
+  c.el.classList.toggle('word',inWord.has(id));c.el.classList.toggle('cur',id===cur);
+  c.el.classList.toggle('bad',show&&!!entries[id]&&entries[id]!==c.ans)}
+ P.words.forEach(w=>w.li.classList.toggle('on',w===word));
+ $('text').textContent=`${word.num} ${word.dir?'Down':'Across'}: ${word.clue} (${word.a.length})`;
+ $('done').textContent=solved()?'🥂 Solved! Cheers to you!':(Object.keys(cells).every(i=>entries[i])?'Grid is full, but something is off.':'');
+}
+function changed(){save('cw:'+dateKey,entries);paint();
+ if(solved()&&!celebrated){celebrated=true;$('kb').blur();
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='burst';s.textContent=['🎉','✨','🎊','🥳'][i%4];
+   s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}}
+function type(ch){entries[cur]=ch;const l=cellsOf(word),i=l.indexOf(cur);if(i<l.length-1)cur=l[i+1];changed()}
+function erase(){const l=cellsOf(word),i=l.indexOf(cur);if(!entries[cur]&&i>0)cur=l[i-1];delete entries[cur];changed()}
+function step(n){const l=[...P.words].sort((a,b)=>a.dir-b.dir||a.num-b.num);pick(l[(l.indexOf(word)+n+l.length)%l.length])}
+
+// Phone keyboards only report reliable text through "input", so keep one space as a sentinel for backspace.
+$('kb').addEventListener('input',()=>{const v=$('kb').value;
+ if(!v.length)erase();else for(const ch of v.slice(1).toUpperCase())if(/[A-Z]/.test(ch))type(ch);
+ $('kb').value=' '});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.id==='date')return;
+ const typingInBox=e.target.id==='kb';
+ if(e.key.startsWith('Arrow')){e.preventDefault();
+  const[dr,dc]={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+  const[r,c]=cur.split(',').map(Number),id=ID(r+dr,c+dc);
+  if(cells[id]){const here=P.words.filter(w=>cellsOf(w).includes(id));pick(here.find(w=>w.dir===(dr?1:0))||here[0],id)}}
+ else if(e.key==='Tab'||e.key==='Enter'){if(e.target.tagName==='BUTTON')return;e.preventDefault();step(e.shiftKey?-1:1)}
+ else if(!typingInBox){if(e.key==='Backspace'){e.preventDefault();erase()}else if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase())}
+});
+$('prev').onclick=()=>{step(-1);focus_()};$('next').onclick=()=>{step(1);focus_()};
+$('show').checked=!!load('cw:show');$('show').onchange=()=>{save('cw:show',$('show').checked);paint()};
+$('clear').onclick=()=>{if(confirm('Clear this puzzle?')){entries={};celebrated=false;changed()}};
+const today=()=>{const t=key(new Date());$('date').max=t;return t};
+$('date').onchange=e=>{const t=today(),v=e.target.value;open_(v&&v<=t?v:t)};
+let shownDay=today();open_(shownDay);
+// An installed app can stay open overnight, so roll over on return.
+document.addEventListener('visibilitychange',()=>{const t=today();if(!document.hidden&&t!==shownDay){shownDay=t;open_(t)}});
+$('ios').hidden=!(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');

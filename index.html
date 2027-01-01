@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crosswalk: Daily Crossword</title>
+<meta name="theme-color" content="#0f1030">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>🎆 Crosswalk</h1><p id="sub"></p></header>
+<div id="bar">
+ <label>Date <input type="date" id="date" min="2027-01-01"></label>
+ <label><input type="checkbox" id="show"> Show mistakes</label>
+ <button id="clear">Clear</button>
+</div>
+<div id="grid"></div>
+<div id="clue"><button id="prev" aria-label="Previous clue">‹</button><p id="text"></p><button id="next" aria-label="Next clue">›</button></div>
+<p id="done" role="status"></p>
+<div id="lists"><section><h2>Across</h2><ul id="a"></ul></section><section><h2>Down</h2><ul id="d"></ul></section></div>
+<p id="ios" hidden>Install on iPhone: tap Share, then Add to Home Screen.</p>
+<input id="kb" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Type answer">
+</main>
+<script src="words.js"></script>
+<script src="gen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

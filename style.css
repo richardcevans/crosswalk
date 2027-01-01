@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px system-ui,sans-serif;color:#f4f1e8;background:radial-gradient(circle at 15% 8%,#3b2a6e 0,transparent 35%),radial-gradient(circle at 90% 20%,#5a2350 0,transparent 30%),#0f1030;-webkit-tap-highlight-color:transparent;min-height:100vh}
+main{max-width:520px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 10px calc(30px + env(safe-area-inset-bottom))}
+h1{margin:0;text-align:center;color:#ffd76a}header p{text-align:center;margin:4px 0 10px}
+#bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:10px}
+button,#date{font:inherit;color:inherit;background:#27285c;border:1px solid #6a6bb0;border-radius:8px;padding:5px 10px;color-scheme:dark}
+#grid{display:grid;gap:2px;justify-content:center}
+.cell{position:relative;aspect-ratio:1;background:#fffaf0;color:#15163a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:min(5vw,22px);cursor:pointer;user-select:none}
+.cell small{position:absolute;top:0;left:2px;font-size:min(2.2vw,10px)}
+.cell.word{background:#ffe9a8}.cell.cur{background:#ffc531}
+.cell.bad{color:#d0103a;text-decoration:line-through}
+#clue{position:sticky;top:0;bottom:0;z-index:2;display:flex;gap:8px;align-items:center;background:#27285c;border-radius:10px;padding:6px;margin:10px 0}
+#clue p{flex:1;margin:0;text-align:center}#clue button{font-size:22px;min-width:44px}
+#done{text-align:center;font-size:20px;color:#ffd76a;margin:6px}
+#lists{display:grid;grid-template-columns:1fr 1fr;gap:12px}h2{color:#ffd76a;font-size:17px}
+ul{list-style:none;padding:0;margin:0}li{padding:4px;border-radius:5px;cursor:pointer;font-size:14px}li.on{background:#3d3e82}
+#ios{text-align:center;opacity:.8;font-size:14px}
+#kb{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
+.burst{position:fixed;top:-20px;animation:fall 3s linear forwards;pointer-events:none;font-size:22px}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
