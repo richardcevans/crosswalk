@@ -39,6 +39,7 @@ function paint(){
   c.el.querySelector('b').textContent=entries[id]||'';
   c.el.classList.toggle('word',inWord.has(id));c.el.classList.toggle('cur',id===cur);
   c.el.classList.toggle('bad',show&&!!entries[id]&&entries[id]!==c.ans)}
+ $('hint').disabled=cellsOf(word).every(i=>entries[i]===cells[i].ans);
  P.words.forEach(w=>w.li.classList.toggle('on',w===word));
  $('text').textContent=`${word.num} ${word.dir?'Down':'Across'}: ${word.clue} (${word.a.length})`;
  $('done').textContent=solved()?'🥂 Solved! Cheers to you!':(Object.keys(cells).every(i=>entries[i])?'Grid is full, but something is off.':'');
@@ -51,6 +52,9 @@ function type(ch){if(entries[cur]!==ch)remember([cur]);entries[cur]=ch;const l=c
  const open=[...l.slice(i+1),...l.slice(0,i)].find(id=>!entries[id]);
  cur=open||l[Math.min(i+1,l.length-1)];changed()}
 function erase(){const l=cellsOf(word),i=l.indexOf(cur);if(!entries[cur]&&i>0)cur=l[i-1];if(entries[cur])remember([cur]);delete entries[cur];changed()}
+// Reveals one letter: the selected tile if it needs help, else the first one in the word that does.
+function hint(){const id=[cur,...cellsOf(word)].find(i=>entries[i]!==cells[i].ans);
+ if(!id)return;cur=id;type(cells[id].ans)}
 function step(n){const l=[...P.words].sort((a,b)=>a.dir-b.dir||a.num-b.num);pick(l[(l.indexOf(word)+n+l.length)%l.length])}
 
 // Our own keys on touch screens: phone keyboards buffer text and can replay it into the grid.
@@ -71,6 +75,7 @@ document.addEventListener('keydown',e=>{
  else if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());
 });
 $('undo').onclick=()=>{undo();focus_()};
+$('hint').onclick=()=>{hint();focus_()};
 $('prev').onclick=()=>{step(-1);focus_()};$('next').onclick=()=>{step(1);focus_()};
 $('show').checked=!!load('cw:show');$('show').onchange=()=>{save('cw:show',$('show').checked);paint()};
 $('clear').onclick=()=>{if(confirm('Clear this puzzle?')){remember(Object.keys(entries));entries={};celebrated=false;changed()}};

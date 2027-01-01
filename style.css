@@ -16,7 +16,7 @@ button,#date{font:inherit;color:inherit;background:#27285c;border:1px solid #6a6
 #keys button{flex:1;max-width:44px;height:46px;padding:0;font-size:19px}#keys button.wide{flex:1.5;max-width:66px}
 #keys button:active{background:#ffc531;color:#15163a}
 @media (pointer:coarse){#keys{display:block}.cell{scroll-margin-bottom:240px}}
-#clue p{flex:1;margin:0;text-align:center}#clue button{font-size:22px;min-width:44px}
+#clue p{flex:1;margin:0;text-align:center}#clue button{font-size:22px;min-width:44px}#clue{gap:4px}
 button:disabled{opacity:.4}
 #done{text-align:center;font-size:20px;color:#ffd76a;margin:6px}
 #lists{display:grid;grid-template-columns:1fr 1fr;gap:12px}h2{color:#ffd76a;font-size:17px}
