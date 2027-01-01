@@ -89,4 +89,4 @@ Two devices, one on cellular: join, type at the same time, lock a phone and retu
 - Decided: rename the GitHub repo to `crosstalk` too. That changes the URL to `/crosstalk/`: old shared links break
   and installed apps need reinstalling. Saved progress should survive, since the site origin stays the same.
 - Do the repo rename before inviting people. Bob renames it in GitHub Settings.
-- New icon: same cross of tiles, with a design on the gold center tile (choice pending).
+- New icon: same cross of tiles, with a design on the gold center tile (speech bubbles, see `docs/icon-crosstalk.png`).
