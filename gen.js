@@ -32,11 +32,23 @@ function attempt(bank,rnd){
     if(!best||s>best.s)best={r,c,dir,x,s}}}
   if(best){put(e,best.r,best.c,best.dir);crosses+=best.x}}
  return{placed,score:placed.length*10+crosses*4}}
-function generate(dateKey){
+function bankFor(dateKey){
  const [y,m,d]=dateKey.split('-').map(Number), theme=themeFor(new Date(y,m-1,d));
- const bank=theme.words.trim().split(dateKey==='2027-01-01'?'\n---':'\n---\n').slice(0,dateKey==='2027-01-01'?1:2).join('\n').split('\n').map(l=>{const i=l.indexOf('|');return{a:l.slice(0,i),clue:l.slice(i+1)}});
- const rnd=seeded(dateKey);let best=null;
- for(let i=0;i<60;i++){const t=attempt(bank,rnd);if(!best||t.score>best.score)best=t}
+ const text=theme.words.trim(), lines=dateKey==='2027-01-01'?text.split('\n---')[0]:text.replace('\n---\n','\n');
+ return{theme,bank:lines.split('\n').map(l=>{const i=l.indexOf('|');return{a:l.slice(0,i),clue:l.slice(i+1)}})}}
+function pickWords(dateKey,used){
+ const{theme,bank}=bankFor(dateKey),pool=bank.filter(e=>!used.has(e.a)),rnd=seeded(dateKey);let best=null;
+ for(let i=0;i<60;i++){const t=attempt(pool,rnd);if(!best||t.score>best.score)best=t}
+ return{theme,best}}
+// The New Year run (Dec 30 to Jan 7) never repeats an answer: build its days in order, skipping used words.
+function build(dateKey){
+ const [y,m,d]=dateKey.split('-').map(Number);
+ if(!((m===1&&d<=7)||(m===12&&d>=30)))return pickWords(dateKey,new Set());
+ const Y=m===12?y+1:y, used=new Set();
+ const run=[`${Y}-01-01`,`${Y-1}-12-31`,`${Y}-01-02`,`${Y-1}-12-30`,...[3,4,5,6,7].map(n=>`${Y}-01-0${n}`)];
+ for(const k of run){const r=pickWords(k,used);if(k===dateKey)return r;r.best.placed.forEach(p=>used.add(p.a))}}
+function generate(dateKey){
+ const{theme,best}=build(dateKey);
  const ps=best.placed, minR=Math.min(...ps.map(p=>p.r)),minC=Math.min(...ps.map(p=>p.c));
  ps.forEach(p=>{p.r-=minR;p.c-=minC});
  const rows=Math.max(...ps.map(p=>p.r+p.dir*(p.a.length-1)))+1,cols=Math.max(...ps.map(p=>p.c+(1-p.dir)*(p.a.length-1)))+1;

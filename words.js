@@ -87,7 +87,152 @@ BUDGET|Money plan
 EXERCISE|Popular January pledge
 BRUNCH|Late first meal of the day
 PAJAMAS|Comfy outfit for a quiet January 1
-SNOOZE|Button hit after a late night`},
+SNOOZE|Button hit after a late night
+ALMANAC|Yearly book of forecasts and tide tables
+ANNUAL|Once every twelve months
+AQUARIUS|Water bearer whose season starts in late January
+ARRIVAL|Opposite of departure
+BABY|Cartoon symbol of the incoming year
+BAND|Live musicians at the party
+BANQUET|Formal feast
+BARBECUE|Smoky cookout
+BEGINNING|The very start
+BLANKET|Cozy cover for watching fireworks
+BLESSING|Words of grace before the meal
+BONFIRE|Big outdoor blaze
+BOTTLE|Bubbly's container
+BOWL|Big college football game after the season
+BRASS|Trumpets and trombones, as a section
+CAKE|It holds the candles
+CANDLE|Wax light with a wick
+CANNON|It can blast confetti across a stadium
+CAPRICORN|Zodiac sign for January 1 babies
+CARD|Folded greeting in an envelope
+CELEBRATE|Mark a happy occasion
+CENTURY|One hundred years
+CHEESE|Wedge on a snack board
+CHOCOLATE|Treat made from cacao
+CIDER|Apple drink
+COCOA|Hot mug with marshmallows
+COCKTAIL|Mixed drink
+COOKIE|Fortune holder at a Chinese restaurant
+COSTUME|Outfit for a masquerade
+COUCH|Where many watch the ball drop
+CURTAIN|It falls at the end of a show
+DAWN|First light
+DECADE|Ten years
+DECEMBER|Month that closes the books
+DECORATE|Hang the streamers
+DESSERT|Sweet course
+DIAMOND|April's birthstone
+DISCO|Mirror ball music
+DRUM|Marching band boomer
+EMBER|Glowing bit left from a fire
+EPIPHANY|January 6 feast of the Three Kings
+EVENING|Time between afternoon and night
+FAREWELL|Goodbye, formally
+FEAST|Very big meal
+FESTIVAL|Days-long celebration
+FIDDLE|Violin at a barn dance
+FLAME|Tip of a lit match
+FLASH|Burst of light from a camera
+FOG|Morning mist that hides the road
+FONDUE|Dip bread into melted cheese
+FOUNTAIN|It sprays water in a plaza
+FREEZE|Night that threatens the pipes
+FROST|Icy coating on a windshield
+GARLAND|Draped strand of greenery
+GIFT|Wrapped present
+GLASS|Flute material
+GLOW|Soft shine
+GOLD|Color of many party decorations, or a medal
+GRATITUDE|Thankfulness
+GREETING|Happy New Year, for one
+GUITAR|Six-string instrument
+HARMONY|Singers blending notes
+HAT|Cone with an elastic chin strap
+HOLLY|Red-berried winter sprig
+HOURGLASS|Sand timer
+ICE|It chills the drinks
+IDEA|Lightbulb moment
+IVORY|Off-white shade
+JAZZ|New Orleans music
+JOLLY|Full of good cheer
+JOY|Great happiness
+JUBILEE|Big anniversary celebration
+LAUGHTER|It follows a good joke
+LEAP|Kind of year with February 29
+LEGEND|Story handed down
+LIGHTS|Twinkling strings
+LIMO|Long ride for a night out
+LOBBY|Hotel entrance hall
+LOCKET|Necklace holding a tiny photo
+MAGNUM|Double-size bottle
+MASK|Face cover at a masquerade
+MASQUERADE|Ball where faces are hidden
+MELODY|Tune
+MEMO|Office note
+MENU|List of dishes
+MERRY|Cheerful, as in December greetings
+MILESTONE|Big moment along the way
+MINUTE|Sixty seconds
+MIRTH|Glee
+MISTLETOE|Sprig to kiss under
+MITTENS|Hand warmers without separate fingers
+MOCKTAIL|Drink with no alcohol
+MONTH|January or June
+MUSTACHE|Upper lip whiskers
+NECKTIE|Knotted formal accessory
+NIGHT|When stars come out
+NOSTALGIA|Fondness for the old days
+ORCHESTRA|Group with a conductor
+PEACE|Word on many holiday cards
+PIANO|Instrument with 88 keys
+PICNIC|Meal on a blanket
+PINATA|Candy-filled target at a party
+PLEDGE|Solemn promise
+POPPER|Pull the string and confetti flies
+PRESENT|Between past and future
+PROMISE|Your word
+QUARTER|Three months
+RECIPE|Cooking instructions
+REUNION|Get-together after time apart
+REVELRY|Noisy merrymaking
+RHYTHM|The beat
+RIBBON|Bow material
+ROCKET|Firework that shoots up
+SEASON|Winter or summer
+SECOND|Each tick of the clock
+SILVER|Color of a 25th anniversary
+SKYLINE|City's outline against the sky
+SLEIGH|Snow ride with runners
+SLIPPERS|Soft indoor footwear
+SMOKE|It lingers after the show
+SNOW|Flakes that rarely reach San Antonio
+SONG|Tune with words
+SPARKLE|Glint
+SPEECH|Remarks before the toast
+SUNSET|Last show of the day
+SURPRISE|What a party can be
+SWEATER|Knit pullover
+TABLE|Where dinner is served
+TAXI|Cab
+TICKET|It gets you in the door
+TINSEL|Shiny strips on a tree
+TRADITION|Custom repeated year after year
+TRUMPET|Brass horn with three valves
+TURKEY|Gobbler on the platter
+TWILIGHT|Dusk
+VELVET|Soft, plush fabric
+VENUE|Where an event is held
+VICTORY|A win
+VIOLIN|Bowed instrument with four strings
+VOYAGE|Long journey by sea
+WALTZ|Dance in three-quarter time
+WHISTLE|Shrill toot
+WREATH|Circle on the front door
+YESTERDAY|The day before today
+ZEST|Enthusiasm, or grated citrus peel`},
 {name:"Food", words:`
 AVOCADO|Guacamole base
 TORTILLA|Taco wrapper
