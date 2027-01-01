@@ -75,7 +75,14 @@ $('clear').onclick=()=>{if(confirm('Clear this puzzle?')){remember(Object.keys(e
 // The picker allows playing one day ahead.
 const today=()=>{const d=new Date(),t=key(d);d.setDate(d.getDate()+1);$('date').max=key(d);return t};
 $('date').onchange=e=>{const t=today(),v=e.target.value;open_(v&&v<=$('date').max?v:t)};
-let shownDay=today();open_(shownDay);
+let shownDay=today();
+// A shared link carries ?date=; anything missing or out of range opens today.
+const asked=new URLSearchParams(location.search).get('date');
+open_(/^\d{4}-\d\d-\d\d$/.test(asked)&&asked>=$('date').min&&asked<=$('date').max?asked:shownDay);
+$('share').onclick=async()=>{const url=`${location.origin}${location.pathname}?date=${dateKey}`;
+ try{if(navigator.share)await navigator.share({title:'Crosswalk',text:'Try this crossword!',url});
+  else{await navigator.clipboard.writeText(url);$('done').textContent='Link copied!'}}
+ catch(e){if(e.name!=='AbortError')prompt('Copy this link:',url)}};
 // An installed app can stay open overnight, so roll over on return.
 document.addEventListener('visibilitychange',()=>{const t=today();if(!document.hidden&&t!==shownDay){shownDay=t;open_(t)}});
 $('ios').hidden=!(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone);
