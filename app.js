@@ -31,7 +31,7 @@ function tap(id){
  let w=here.includes(word)?word:here[0];
  if(id===cur&&here.length>1)w=here.find(x=>x!==word);
  pick(w,id);focus_()}
-function focus_(){const k=$('kb');k.value=' ';k.focus({preventScroll:true});cells[cur].el.scrollIntoView({block:'nearest'})}
+function focus_(){cells[cur].el.scrollIntoView({block:'nearest'})}
 const solved=()=>Object.entries(cells).every(([i,c])=>entries[i]===c.ans);
 function paint(){
  const inWord=new Set(cellsOf(word)),show=$('show').checked;
@@ -44,27 +44,29 @@ function paint(){
  $('done').textContent=solved()?'🥂 Solved! Cheers to you!':(Object.keys(cells).every(i=>entries[i])?'Grid is full, but something is off.':'');
 }
 function changed(){save('cw:'+dateKey,entries);$('undo').disabled=!history_.length;paint();
- if(solved()&&!celebrated){celebrated=true;$('kb').blur();
+ if(solved()&&!celebrated){celebrated=true;
   for(let i=0;i<60;i++){const s=document.createElement('span');s.className='burst';s.textContent=['🎉','✨','🎊','🥳'][i%4];
    s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}}
 function type(ch){if(entries[cur]!==ch)remember([cur]);entries[cur]=ch;const l=cellsOf(word),i=l.indexOf(cur);if(i<l.length-1)cur=l[i+1];changed()}
 function erase(){const l=cellsOf(word),i=l.indexOf(cur);if(!entries[cur]&&i>0)cur=l[i-1];if(entries[cur])remember([cur]);delete entries[cur];changed()}
 function step(n){const l=[...P.words].sort((a,b)=>a.dir-b.dir||a.num-b.num);pick(l[(l.indexOf(word)+n+l.length)%l.length])}
 
-// Phone keyboards only report reliable text through "input", so keep one space as a sentinel for backspace.
-$('kb').addEventListener('input',()=>{const v=$('kb').value;
- if(!v.length)erase();else for(const ch of v.slice(1).toUpperCase())if(/[A-Z]/.test(ch))type(ch);
- $('kb').value=' '});
+// Our own keys on touch screens: phone keyboards buffer text and can replay it into the grid.
+['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫'].forEach(letters=>{const row=document.createElement('div');
+ for(const ch of letters){const b=document.createElement('button');b.type='button';b.textContent=ch;
+  if(ch==='⌫'){b.className='wide';b.setAttribute('aria-label','Delete')}
+  b.onclick=()=>{ch==='⌫'?erase():type(ch);focus_()};row.appendChild(b)}
+ $('keys').appendChild(row)});
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
  if(e.ctrlKey||e.metaKey||e.altKey||e.target.id==='date')return;
- const typingInBox=e.target.id==='kb';
  if(e.key.startsWith('Arrow')){e.preventDefault();
   const[dr,dc]={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
   const[r,c]=cur.split(',').map(Number),id=ID(r+dr,c+dc);
   if(cells[id]){const here=P.words.filter(w=>cellsOf(w).includes(id));pick(here.find(w=>w.dir===(dr?1:0))||here[0],id)}}
  else if(e.key==='Tab'||e.key==='Enter'){if(e.target.tagName==='BUTTON')return;e.preventDefault();step(e.shiftKey?-1:1)}
- else if(!typingInBox){if(e.key==='Backspace'){e.preventDefault();erase()}else if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase())}
+ else if(e.key==='Backspace'){e.preventDefault();erase()}
+ else if(/^[a-z]$/i.test(e.key))type(e.key.toUpperCase());
 });
 $('undo').onclick=()=>{undo();focus_()};
 $('prev').onclick=()=>{step(-1);focus_()};$('next').onclick=()=>{step(1);focus_()};
