@@ -15,7 +15,7 @@ JANUS|Two-faced Roman god who looks back and ahead
 JANUARY|Month with a fresh page
 BALLDROP|Big moment in Times Square
 EVE|The night before
-GALA|Fancy festive party
+GALA|Black-tie bash that is an anagram of ALGA
 CALENDAR|Thing you swap out today
 GRAPES|Twelve are eaten at midnight in Spain
 PARADE|Pasadena's New Year procession, for one
