@@ -1,7 +1,7 @@
 // Builds a criss-cross puzzle from a date. Same date = same puzzle.
 function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
  return()=>{h+=0x6D2B79F5;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
-function themeFor(d){ if(d.getMonth()===0&&d.getDate()<=7) return THEMES[0];
+function themeFor(d){ if((d.getMonth()===0&&d.getDate()<=7)||(d.getMonth()===11&&d.getDate()>=30)) return THEMES[0];
  const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return THEMES[day%THEMES.length]}
 const SIZE=13, TARGET=18;
 function attempt(bank,rnd){
@@ -34,7 +34,7 @@ function attempt(bank,rnd){
  return{placed,score:placed.length*10+crosses*4}}
 function generate(dateKey){
  const [y,m,d]=dateKey.split('-').map(Number), theme=themeFor(new Date(y,m-1,d));
- const bank=theme.words.trim().split(dateKey<'2027-01-02'?'\n---':'\n---\n').slice(0,dateKey<'2027-01-02'?1:2).join('\n').split('\n').map(l=>{const i=l.indexOf('|');return{a:l.slice(0,i),clue:l.slice(i+1)}});
+ const bank=theme.words.trim().split(dateKey==='2027-01-01'?'\n---':'\n---\n').slice(0,dateKey==='2027-01-01'?1:2).join('\n').split('\n').map(l=>{const i=l.indexOf('|');return{a:l.slice(0,i),clue:l.slice(i+1)}});
  const rnd=seeded(dateKey);let best=null;
  for(let i=0;i<60;i++){const t=attempt(bank,rnd);if(!best||t.score>best.score)best=t}
  const ps=best.placed, minR=Math.min(...ps.map(p=>p.r)),minC=Math.min(...ps.map(p=>p.c));

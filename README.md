@@ -1,7 +1,7 @@
 # Crosswalk
 A free daily crossword PWA. The browser builds each day's puzzle from the date, so there is no server or API.
 
-- New Year theme January 1-7, then themes rotate daily.
+- New Year theme December 30 to January 7, then themes rotate daily.
 - Add clues in `words.js`. Editing the bank or `gen.js` changes past and current puzzles.
 - Run locally: `python3 -m http.server`
 

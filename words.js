@@ -1,5 +1,5 @@
 // Word bank. Add "ANSWER|Clue" lines (letters A-Z only) to grow it.
-// Lines below "---" join the puzzles from 2027-01-02, so the January 1 grid stays put.
+// Lines below "---" join the puzzles on every date except 2027-01-01, so that grid stays put.
 const THEMES = [
 {name:"New Year", words:`
 MIDNIGHT|When the old year clocks out
